@@ -5,6 +5,7 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.chrome.service import Service
 
 class DriverManager:
@@ -47,14 +48,23 @@ class DriverManager:
         return data if more_vars else data[0]
     
     def hide_elements(self, classes_string):
-        WebDriverWait(self.driver, 30, poll_frequency=0.3).until(
-            lambda d: d.execute_script(f"""
+        WebDriverWait(self.driver, 30).until(EC.presence_of_element_located((By.CSS_SELECTOR, classes_string)))
+        
+        self.driver.execute_script(f"""
                 document.querySelectorAll('{classes_string}').forEach(e => e.style.display = 'none');
-
-                return Array.from(document.querySelectorAll('{classes_string}'))
-                    .every(e => window.getComputedStyle(e).display === 'none');
             """)
-        )
+        
+        self.check_no_overlays_visible()
+        
+    def check_no_overlays_visible(self):
+        detected_visible_overlay_elements = EC.visibility_of_any_elements_located((By.CSS_SELECTOR, c.OVERLAY_ELEMENTS_CLASSES))
+
+        while detected_visible_overlay_elements(self.driver):
+            self.driver.execute_script(f"""
+                document.querySelectorAll('{c.OVERLAY_ELEMENTS_CLASSES}').forEach(e => e.style.display = 'none');
+            """)
+            detected_visible_overlay_elements = EC.visibility_of_any_elements_located((By.CSS_SELECTOR, c.OVERLAY_ELEMENTS_CLASSES))
+
 
     def get_driver(self):
         return self.driver
@@ -65,3 +75,5 @@ class DriverManager:
     def close_driver(self):
         self.driver.quit()
         self.driver = None
+
+

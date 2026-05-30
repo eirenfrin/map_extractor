@@ -50,6 +50,7 @@ class ScreenshotMaker:
         new_driver.close_driver()
 
     def make_screenshot(self, driver, crop):
+        driver.check_no_overlays_visible()
         full_path = os.path.join(c.TILES_OUTPUT_FOLDER, c.map_title, f'capture_{self.band_number}_{self.tile_number}.png')
         capture = driver.driver.get_screenshot_as_png()
         img = Image.open(io.BytesIO(capture))
