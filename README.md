@@ -22,7 +22,7 @@ Selenium web automation tool is used for interacting with the online map during 
 
 The resulting map is always rectangular. The main steps of coordinate processing are shown on the diagram, and the tool's internal workings are summarized below:
 
-1. The user marks views, or fragments of the map he wants to include by pressing keys <kbd>b</kbd> and <kbd>Enter</kbd>.
+1. The user marks views, or fragments of the map he wants to include by pressing keys <kbd>j</kbd> and <kbd>Enter</kbd>.
 2. Central coordinates of each view (which are part of the URL) are then stored in a `.json` file.
 3. Stored coordinates are then processed in the following way:
    - Minimum and maximum latitude and longitude values are identified.
@@ -117,7 +117,7 @@ python main.py <MODE> -h
 
 When running the tool in modes 1. and 4. a Chrome window will appear briefly in the beginning. It is not meant for user interaction. This window opens just to calculate actual map element size given the window size entered by the user.
 
-When a Chrome window opens the second time, you can begin marking views of the map. Just freely navigate the online map and, when you locate the view, press <kbd>b</kbd> on the keyboard to store the coordinates of the view. Continue marking views until you cover the desired map area. To exit and save press <kbd>Enter</kbd>. The coordinates will then appear in .json file.
+When a Chrome window opens the second time, you can begin marking views of the map. Just freely navigate the online map and, when you locate the view, press <kbd>j</kbd> on the keyboard to store the coordinates of the view. Continue marking views until you cover the desired map area. To exit and save press <kbd>Enter</kbd>. The coordinates will then appear in .json file.
 
 ## Important notes 🚩
 
@@ -132,5 +132,8 @@ Intial version with the basic functionalities of collection of boundaries, takin
 
 **1.1.0**
 Current version includes map image size optimization and automatic deletion of all map artifacts using a single command.
+
+**1.1.1**
+Changes due to internal application updates (selectors and key mapping).
 
 Copyright © 2025. All rights reserved.

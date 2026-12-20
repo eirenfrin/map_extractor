@@ -16,8 +16,8 @@ TILE_SIZE = 256
 XYZ_URL_REGEX = r'\d+(?:\.\d+)?'
 
 URL = 'https://www.freemap.sk/#map={zoom}/{y}/{x}&layers=X'
-MAP_CONTAINER_CLASSES = 'leaflet-container, leaflet-touch, leaflet-retina, leaflet-fade-anim, leaflet-grab, leaflet-touch-drag, leaflet-touch-zoom'
-OVERLAY_ELEMENTS_CLASSES = 'header, .fm-type-zoom-control, div.fm-toolbar, div.leaflet-control-scale-line, div.fade'
+MAP_CONTAINER_CLASSES = 'maplibregl-canvas'
+OVERLAY_ELEMENTS_CLASSES = '.kzCNag, header, .fm-type-zoom-control, div.fm-toolbar, div.leaflet-control-scale-line, div.fade'
 
 BOUNDARIES_OUTPUT_FOLDER = 'boundaries'
 TILES_OUTPUT_FOLDER = 'tiles'
@@ -29,7 +29,7 @@ BOUNDARIES_SCRIPT = """
     window.boundaryPoint = null;
     window.selectionMode = true;
     window.newPointToStore = false;
-    let map = document.getElementsByClassName('leaflet-container leaflet-touch leaflet-retina leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom')[0]
+    let map = document.getElementsByClassName('maplibregl-canvas')[0]
 
     let lastMousePos = null;
                         
@@ -42,7 +42,7 @@ BOUNDARIES_SCRIPT = """
     });
 
     window.addEventListener('keydown', function(event) {
-        if (event.key === 'b') {
+        if (event.key === 'j') {
             window.boundaryPoint = lastMousePos.x + '_' + lastMousePos.y;
             window.newPointToStore = true
         }
