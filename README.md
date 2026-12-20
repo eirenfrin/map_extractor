@@ -134,6 +134,9 @@ Intial version with the basic functionalities of collection of boundaries, takin
 Current version includes map image size optimization and automatic deletion of all map artifacts using a single command.
 
 **1.1.1**
+Overlays bugfix.
+
+**1.1.2**
 Changes due to internal application updates (selectors and key mapping).
 
 Copyright © 2025. All rights reserved.
